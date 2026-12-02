@@ -45,6 +45,7 @@ READ_ONLY = {
     "graph:read",
     "reasoning:read",
     "agent_runtime:read",
+    "detection:read",
 }
 
 _ORG_ADMIN_MODULES = (
@@ -76,6 +77,7 @@ _ORG_ADMIN_MODULES = (
     "graph",
     "reasoning",
     "agent_runtime",
+    "detection",
 )
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
@@ -112,6 +114,9 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "reasoning:review",
         "agent_runtime:write",
         "agent_runtime:run",
+        "detection:write",
+        "detection:approve",
+        "detection:deploy",
     },
     "soc_analyst": {
         *READ_ONLY,
@@ -129,6 +134,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "graph:write",
         "reasoning:write",
         "agent_runtime:run",
+        "detection:write",
     },
     "incident_responder": {
         *READ_ONLY,
@@ -157,6 +163,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "notification:read",
         "graph:write",
         "agent_runtime:run",
+        "detection:write",
     },
     "vulnerability_manager": {
         *READ_ONLY,
@@ -245,6 +252,10 @@ ALL_PERMISSIONS: list[dict[str, str]] = [
     {"key": "agent_runtime:write", "description": "Create, resume and cancel agent executions"},
     {"key": "agent_runtime:run", "description": "Run bounded read-only investigation steps"},
     {"key": "agent_runtime:admin", "description": "Reconcile dead letters and recover leases"},
+    {"key": "detection:read", "description": "Read detection datasets, backtests and versions"},
+    {"key": "detection:write", "description": "Create datasets, run backtests and snapshot versions"},
+    {"key": "detection:approve", "description": "Approve or reject rule versions after independent review"},
+    {"key": "detection:deploy", "description": "Promote an approved rule version to production"},
 ]
 
 

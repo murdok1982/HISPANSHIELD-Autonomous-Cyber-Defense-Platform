@@ -48,6 +48,7 @@ from app.models.core import (
     Session,
     User,
 )
+from app.models.detection_lab import DetectionBacktest, DetectionDataset, DetectionRuleVersion
 from app.models.edge import EdgeGateway, EdgeIngestEvent, EdgeSyncCursor
 from app.models.events import Alert, DetectionRule, IngestSource, SecurityEvent
 from app.models.incidents import (
@@ -99,7 +100,10 @@ __all__ = [
     "ConnectorErrorRecord",
     "ConnectorRun",
     "ControlEvidenceLink",
+    "DetectionBacktest",
+    "DetectionDataset",
     "DetectionRule",
+    "DetectionRuleVersion",
     "DiscoveryJob",
     "EdgeGateway",
     "EdgeIngestEvent",
