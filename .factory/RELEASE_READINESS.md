@@ -87,7 +87,7 @@
 | Benchmark 100k | **NOT RUN** | requiere ventana dedicada |
 | Docker/K8s runtime | **NOT RUN** | Docker no instalado |
 | Revisión externa | **NOT RUN** | sigue siendo interna |
-| E2E de las 6 nuevas pantallas | **NOT RUN** | sólo build/unit; el E2E Chromium previo cubre páginas anteriores |
+| E2E de las 6 nuevas pantallas | **PASS (Chromium)** | `e2e/playwright-desktop-1.0.log` (2) y `e2e/a11y-responsive-1.0.log` (4) |
 
 ### 5.2 Estado del backlog
 
@@ -109,7 +109,7 @@
   3. no hay revisión independiente externa;
   4. SEC-1.0-01/02 (custodia de claves y privilegios de BD) siguen abiertos;
   5. CSPM cloud, OT activo, RAG híbrido y evaluación científica siguen roadmap;
-  6. las 6 nuevas pantallas no tienen E2E de navegador ejecutado en esta ola.
+  6. el E2E cubre Chromium; Firefox/WebKit y auditoría manual WCAG siguen pendientes.
 - **Veredicto: PILOT READY ampliado**, no PRODUCTION READY.
 
 ### 5.4 Próximos pasos obligatorios antes de GA

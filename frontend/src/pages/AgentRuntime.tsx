@@ -309,7 +309,7 @@ export function AgentRuntimePage() {
           rows={executions.data?.items}
           rowKey={(row) => row.id}
           loading={executions.isLoading}
-          error={<ErrorBanner message={errorMessage(executions.error)} onRetry={() => executions.refetch()} />}
+          error={executions.error ? <ErrorBanner message={errorMessage(executions.error)} onRetry={() => executions.refetch()} /> : undefined}
           empty={<EmptyState title={copy.empty} description={copy.emptyDesc} action={<Button variant="primary" icon={Plus} onClick={() => setCreateOpen(true)}>{copy.create}</Button>} />}
         />
       </Card>

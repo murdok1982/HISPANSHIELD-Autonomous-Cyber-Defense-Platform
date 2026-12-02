@@ -342,7 +342,7 @@ export function KnowledgeGraphPage() {
           rowKey={(row) => row.id}
           loading={entities.isLoading}
           onRowClick={(row) => setDetailId(row.id)}
-          error={<ErrorBanner message={errorMessage(entities.error)} onRetry={() => entities.refetch()} />}
+          error={entities.error ? <ErrorBanner message={errorMessage(entities.error)} onRetry={() => entities.refetch()} /> : undefined}
           empty={<EmptyState title={copy.emptyEntities} description={copy.emptyEntitiesDesc} action={<Button variant="primary" icon={Share2} onClick={() => project.mutate()}>{copy.project}</Button>} />}
         />
         {entities.data && entities.data.meta.pages > 1 ? (

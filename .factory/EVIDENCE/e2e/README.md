@@ -12,3 +12,16 @@ Environment: PostgreSQL 18 `hispanshield_e2e` at head `0016`, bootstrap admin
 on `127.0.0.1:8081`, `HS_RATE_LIMIT_ENABLED=false` for the test run only.
 
 Not covered: Firefox, WebKit, manual WCAG audit.
+
+
+## E2E evidence — 1.0 wave (2026-12-02)
+
+- `playwright-desktop-1.0.log` — `all-screens` + key interactions against the
+  seeded demo on `127.0.0.1:8081` with the new production bundle: **2 passed**
+  (30 routes including the 6 new workspaces, no console/HTTP errors).
+- `a11y-responsive-1.0.log` — axe-core (desktop + mobile) and responsive
+  30 routes × 375/768/1440: **4 passed** (0 critical/contrast violations,
+  0 horizontal overflow).
+- Environment: PostgreSQL 18 `hispanshield_e2e` at head `0023`, demo
+  organisation + bootstrap admin, production Vite bundle, Chromium only.
+- Not covered: Firefox, WebKit, manual WCAG audit.

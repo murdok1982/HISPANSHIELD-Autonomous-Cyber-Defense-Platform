@@ -32,6 +32,12 @@ const ROUTES = [
   "/audit",
   "/organizations",
   "/admin",
+  "/detection-lab",
+  "/knowledge-graph",
+  "/agent-runtime",
+  "/reasoning",
+  "/compliance-intel",
+  "/trust",
   "/profile",
 ];
 

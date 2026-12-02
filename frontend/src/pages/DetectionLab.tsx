@@ -375,14 +375,14 @@ export function DetectionLabPage() {
 
       {tab === "datasets" ? (
         <Card title={copy.datasets} actions={<Button variant="primary" size="sm" icon={Plus} onClick={() => setDatasetOpen(true)}>{copy.addDataset}</Button>}>
-          <DataTable columns={datasetColumns} rows={datasets.data?.items} rowKey={(row) => row.id} loading={datasets.isLoading} error={<ErrorBanner message={errorMessage(datasets.error)} onRetry={() => datasets.refetch()} />} empty={<EmptyState title={copy.emptyDatasets} description={copy.emptyDatasetsDesc} />} />
+          <DataTable columns={datasetColumns} rows={datasets.data?.items} rowKey={(row) => row.id} loading={datasets.isLoading} error={datasets.error ? <ErrorBanner message={errorMessage(datasets.error)} onRetry={() => datasets.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyDatasets} description={copy.emptyDatasetsDesc} />} />
         </Card>
       ) : null}
 
       {tab === "backtests" ? (
         <div className="grid" style={{ gridTemplateColumns: "minmax(0, 2fr) minmax(300px, 1fr)", gap: 16 }}>
           <Card title={copy.backtests}>
-            <DataTable columns={backtestColumns} rows={backtests.data?.items} rowKey={(row) => row.id} loading={backtests.isLoading} error={<ErrorBanner message={errorMessage(backtests.error)} onRetry={() => backtests.refetch()} />} empty={<EmptyState title={copy.emptyBacktests} description={copy.emptyBacktestsDesc} />} />
+            <DataTable columns={backtestColumns} rows={backtests.data?.items} rowKey={(row) => row.id} loading={backtests.isLoading} error={backtests.error ? <ErrorBanner message={errorMessage(backtests.error)} onRetry={() => backtests.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyBacktests} description={copy.emptyBacktestsDesc} />} />
           </Card>
           <Card title={copy.runBacktest}>
             <Field label={copy.rule}>

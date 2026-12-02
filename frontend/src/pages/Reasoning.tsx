@@ -352,7 +352,7 @@ export function ReasoningPage() {
             rowKey={(row) => row.id}
             loading={claims.isLoading}
             onRowClick={(row) => { setDetailId(row.id); setReviewNote(""); }}
-            error={<ErrorBanner message={errorMessage(claims.error)} onRetry={() => claims.refetch()} />}
+            error={claims.error ? <ErrorBanner message={errorMessage(claims.error)} onRetry={() => claims.refetch()} /> : undefined}
             empty={<EmptyState title={copy.emptyClaims} description={copy.emptyClaimsDesc} />}
           />
         </Card>
@@ -360,7 +360,7 @@ export function ReasoningPage() {
 
       {tab === "evidence" ? (
         <Card title={copy.evidence}>
-          <DataTable columns={evidenceColumns} rows={evidence.data?.items} rowKey={(row) => row.id} loading={evidence.isLoading} error={<ErrorBanner message={errorMessage(evidence.error)} onRetry={() => evidence.refetch()} />} empty={<EmptyState title={copy.emptyEvidence} description={copy.emptyEvidenceDesc} />} />
+          <DataTable columns={evidenceColumns} rows={evidence.data?.items} rowKey={(row) => row.id} loading={evidence.isLoading} error={evidence.error ? <ErrorBanner message={errorMessage(evidence.error)} onRetry={() => evidence.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyEvidence} description={copy.emptyEvidenceDesc} />} />
         </Card>
       ) : null}
 

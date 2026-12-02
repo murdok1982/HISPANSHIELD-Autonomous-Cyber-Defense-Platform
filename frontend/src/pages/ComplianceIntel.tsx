@@ -349,25 +349,25 @@ export function ComplianceIntelPage() {
 
       {tab === "nis2" ? (
         <Card title={copy.nis2} actions={<Badge tone={nis2Summary.data?.late ? "danger" : "success"}>{copy.late}: {nis2Summary.data?.late ?? 0}</Badge>}>
-          <DataTable columns={nis2Columns} rows={nis2.data?.items} rowKey={(row) => row.id} loading={nis2.isLoading} error={<ErrorBanner message={errorMessage(nis2.error)} onRetry={() => nis2.refetch()} />} empty={<EmptyState title={copy.emptyNis2} description={copy.emptyNis2Desc} />} />
+          <DataTable columns={nis2Columns} rows={nis2.data?.items} rowKey={(row) => row.id} loading={nis2.isLoading} error={nis2.error ? <ErrorBanner message={errorMessage(nis2.error)} onRetry={() => nis2.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyNis2} description={copy.emptyNis2Desc} />} />
         </Card>
       ) : null}
 
       {tab === "ropa" ? (
         <Card title={copy.ropa}>
-          <DataTable columns={ropaColumns} rows={ropa.data?.items} rowKey={(row) => row.id} loading={ropa.isLoading} error={<ErrorBanner message={errorMessage(ropa.error)} onRetry={() => ropa.refetch()} />} empty={<EmptyState title={copy.emptyRopa} description={copy.emptyRopaDesc} />} />
+          <DataTable columns={ropaColumns} rows={ropa.data?.items} rowKey={(row) => row.id} loading={ropa.isLoading} error={ropa.error ? <ErrorBanner message={errorMessage(ropa.error)} onRetry={() => ropa.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyRopa} description={copy.emptyRopaDesc} />} />
         </Card>
       ) : null}
 
       {tab === "dpia" ? (
         <Card title={copy.dpia}>
-          <DataTable columns={dpiaColumns} rows={dpia.data?.items} rowKey={(row) => row.id} loading={dpia.isLoading} error={<ErrorBanner message={errorMessage(dpia.error)} onRetry={() => dpia.refetch()} />} empty={<EmptyState title={copy.emptyDpia} description={copy.emptyDpiaDesc} />} />
+          <DataTable columns={dpiaColumns} rows={dpia.data?.items} rowKey={(row) => row.id} loading={dpia.isLoading} error={dpia.error ? <ErrorBanner message={errorMessage(dpia.error)} onRetry={() => dpia.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyDpia} description={copy.emptyDpiaDesc} />} />
         </Card>
       ) : null}
 
       {tab === "evidence" ? (
         <Card title={copy.evidence}>
-          <DataTable columns={evidenceColumns} rows={evidence.data} rowKey={(row) => row.link_id} loading={evidence.isLoading} error={<ErrorBanner message={errorMessage(evidence.error)} onRetry={() => evidence.refetch()} />} empty={<EmptyState title={copy.emptyEvidence} description={copy.emptyEvidenceDesc} />} />
+          <DataTable columns={evidenceColumns} rows={evidence.data} rowKey={(row) => row.link_id} loading={evidence.isLoading} error={evidence.error ? <ErrorBanner message={errorMessage(evidence.error)} onRetry={() => evidence.refetch()} /> : undefined} empty={<EmptyState title={copy.emptyEvidence} description={copy.emptyEvidenceDesc} />} />
         </Card>
       ) : null}
 

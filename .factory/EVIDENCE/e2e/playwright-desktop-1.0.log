@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium-desktop] › e2e/all-screens.spec.ts:60:1 › all SOC screens render with real data and no client errors (48.9s)
+  ✓  2 [chromium-desktop] › e2e/all-screens.spec.ts:99:1 › key page interactions work (5.7s)
+
+  2 passed (55.7s)

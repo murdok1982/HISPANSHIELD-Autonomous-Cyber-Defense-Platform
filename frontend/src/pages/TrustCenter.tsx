@@ -312,7 +312,7 @@ export function TrustCenterPage() {
           rows={checkpoints.data}
           rowKey={(row) => row.checkpoint_id}
           loading={checkpoints.isLoading}
-          error={<ErrorBanner message={errorMessage(checkpoints.error)} onRetry={() => checkpoints.refetch()} />}
+          error={checkpoints.error ? <ErrorBanner message={errorMessage(checkpoints.error)} onRetry={() => checkpoints.refetch()} /> : undefined}
           empty={<EmptyState title={copy.emptyCheckpoints} description={copy.emptyCheckpointsDesc} />}
         />
       </Card>
@@ -325,7 +325,7 @@ export function TrustCenterPage() {
           rows={anchors.data}
           rowKey={(row) => row.id}
           loading={anchors.isLoading}
-          error={<ErrorBanner message={errorMessage(anchors.error)} onRetry={() => anchors.refetch()} />}
+          error={anchors.error ? <ErrorBanner message={errorMessage(anchors.error)} onRetry={() => anchors.refetch()} /> : undefined}
           empty={<EmptyState title={copy.emptyAnchors} description={copy.emptyAnchorsDesc} />}
         />
       </Card>

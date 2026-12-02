@@ -28,6 +28,12 @@ const ROUTES: { path: string; heading: RegExp }[] = [
   { path: "/audit", heading: /auditor|audit/i },
   { path: "/organizations", heading: /organizaci|organization/i },
   { path: "/admin", heading: /administraci|administration/i },
+  { path: "/detection-lab", heading: /laboratorio de detección|detection laboratory/i },
+  { path: "/knowledge-graph", heading: /grafo temporal|temporal knowledge graph/i },
+  { path: "/agent-runtime", heading: /runtime de agentes|agent runtime/i },
+  { path: "/reasoning", heading: /razonamiento y evidencia|evidence reasoning/i },
+  { path: "/compliance-intel", heading: /inteligencia de cumplimiento|compliance intelligence/i },
+  { path: "/trust", heading: /centro de confianza|trust center/i },
   { path: "/profile", heading: /perfil|profile/i },
 ];
 
