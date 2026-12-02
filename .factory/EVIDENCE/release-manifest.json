@@ -38,12 +38,12 @@
     }
   },
   "format": "hispanshield-release-manifest-v1",
-  "generated_at": "2026-12-02T17:59:53.659373+00:00",
+  "generated_at": "2026-12-02T18:09:54.864447+00:00",
   "git": {
     "branch": "main",
-    "commit": "fc1b9dea8c9094cce3f3e6bea878caa7f2ed61b3",
+    "commit": "5983910a22c97ff995c14bf86ed8f50c68559fa8",
     "dirty": false,
-    "tag": "fc1b9de"
+    "tag": "5983910"
   },
   "migrations": {
     "files": [
