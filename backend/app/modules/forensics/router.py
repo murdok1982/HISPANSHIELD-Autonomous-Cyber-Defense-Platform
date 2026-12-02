@@ -16,7 +16,7 @@ from app.core.deps import RequestContext, require_permission
 from app.core.schemas import Page, paginate
 from app.models.events import Alert
 from app.models.incidents import Evidence, Incident, IncidentTimeline
-from app.modules.forensics import service
+from app.modules.forensics import governance, service
 from app.modules.forensics.schemas import (
     CaseAlertOut,
     CaseDetailOut,
@@ -24,6 +24,11 @@ from app.modules.forensics.schemas import (
     ChainOfCustodyOut,
     EvidenceOut,
     HashVerificationOut,
+    LegalHoldCreate,
+    LegalHoldOut,
+    LegalHoldRelease,
+    ManifestOut,
+    ManifestVerifyOut,
     TimelineEntryOut,
 )
 
@@ -130,7 +135,153 @@ def get_case(incident_id: UUID, ctx: RequestContext = Depends(require_permission
             )
             for alert in alerts
         ],
+        legal_hold=governance.case_on_hold(ctx.db, ctx.org.id, incident.id),
     )
+
+
+# --------------------------------------------------------------------------- #
+# Legal holds and integrity manifests
+# --------------------------------------------------------------------------- #
+@router.get(
+    "/legal-holds",
+    response_model=Page[LegalHoldOut],
+    summary="List legal holds",
+)
+def list_legal_holds(
+    ctx: RequestContext = Depends(require_permission("incident:read")),
+    status: str | None = Query(default=None, max_length=20),
+    incident_id: UUID | None = Query(default=None),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=25, ge=1, le=200),
+) -> Page[LegalHoldOut]:
+    from app.models.forensics import LegalHold
+
+    stmt = select(LegalHold).where(LegalHold.org_id == ctx.org.id)
+    if status:
+        stmt = stmt.where(LegalHold.status == status)
+    if incident_id:
+        stmt = stmt.where(LegalHold.incident_id == incident_id)
+    stmt = stmt.order_by(LegalHold.placed_at.desc(), LegalHold.id.asc())
+    total = ctx.db.execute(select(func.count()).select_from(stmt.subquery())).scalar_one()
+    rows = list(ctx.db.execute(stmt.offset((page - 1) * page_size).limit(page_size)).scalars())
+    return Page[LegalHoldOut](
+        **paginate([LegalHoldOut.model_validate(row) for row in rows], int(total), page, page_size)
+    )
+
+
+@router.post(
+    "/legal-holds",
+    response_model=LegalHoldOut,
+    status_code=201,
+    summary="Place a legal hold on a case or an evidence item",
+)
+def create_legal_hold(
+    payload: LegalHoldCreate,
+    ctx: RequestContext = Depends(require_permission("compliance:write")),
+) -> LegalHoldOut:
+    hold = governance.create_hold(ctx.db, ctx.org.id, payload, actor=ctx.actor_email or ctx.actor_id)
+    ctx.audit(
+        action="forensics.legal_hold.create",
+        resource_type="legal_hold",
+        resource_id=str(hold.id),
+        payload={
+            "scope": hold.scope,
+            "incident_id": str(hold.incident_id or ""),
+            "evidence_id": str(hold.evidence_id or ""),
+            "reference": hold.reference,
+        },
+    )
+    ctx.db.commit()
+    return LegalHoldOut.model_validate(hold)
+
+
+@router.post(
+    "/legal-holds/{hold_id}/release",
+    response_model=LegalHoldOut,
+    summary="Release a legal hold with an explicit reason",
+)
+def release_legal_hold(
+    hold_id: UUID,
+    payload: LegalHoldRelease,
+    ctx: RequestContext = Depends(require_permission("compliance:write")),
+) -> LegalHoldOut:
+    hold = governance.release_hold(ctx.db, ctx.org.id, hold_id, payload.reason, actor=ctx.actor_email or ctx.actor_id)
+    ctx.audit(
+        action="forensics.legal_hold.release",
+        resource_type="legal_hold",
+        resource_id=str(hold.id),
+        payload={"reason": payload.reason},
+    )
+    ctx.db.commit()
+    return LegalHoldOut.model_validate(hold)
+
+
+@router.post(
+    "/cases/{incident_id}/manifests",
+    response_model=ManifestOut,
+    status_code=201,
+    summary="Generate a signed evidence integrity manifest",
+)
+def create_manifest(
+    incident_id: UUID, ctx: RequestContext = Depends(require_permission("incident:write"))
+) -> ManifestOut:
+    record = governance.build_manifest(ctx.db, ctx.org.id, incident_id, actor=ctx.actor_email or ctx.actor_id)
+    ctx.audit(
+        action="forensics.manifest.create",
+        resource_type="evidence_manifest",
+        resource_id=str(record.id),
+        payload={
+            "incident_id": str(record.incident_id),
+            "sha256": record.sha256,
+            "signed": record.signature is not None,
+            "missing": record.missing_count,
+        },
+    )
+    ctx.db.commit()
+    return ManifestOut.model_validate(record)
+
+
+@router.get(
+    "/cases/{incident_id}/manifests",
+    response_model=list[ManifestOut],
+    summary="List integrity manifests for a case",
+)
+def list_manifests(
+    incident_id: UUID, ctx: RequestContext = Depends(require_permission("incident:read"))
+) -> list[ManifestOut]:
+    service.get_incident(ctx.db, ctx.org.id, incident_id)
+    rows = governance.manifest_list(ctx.db, ctx.org.id, incident_id)
+    return [ManifestOut.model_validate(row) for row in rows]
+
+
+@router.get(
+    "/manifests/{manifest_id}",
+    response_model=ManifestOut,
+    summary="Integrity manifest detail",
+)
+def manifest_detail(
+    manifest_id: UUID, ctx: RequestContext = Depends(require_permission("incident:read"))
+) -> ManifestOut:
+    return ManifestOut.model_validate(governance.get_manifest(ctx.db, ctx.org.id, manifest_id))
+
+
+@router.post(
+    "/manifests/{manifest_id}/verify",
+    response_model=ManifestVerifyOut,
+    summary="Verify the manifest hash, signature and current evidence hashes",
+)
+def verify_manifest(
+    manifest_id: UUID, ctx: RequestContext = Depends(require_permission("incident:read"))
+) -> ManifestVerifyOut:
+    result = governance.verify_manifest(ctx.db, ctx.org.id, manifest_id)
+    ctx.audit(
+        action="forensics.manifest.verify",
+        resource_type="evidence_manifest",
+        resource_id=str(manifest_id),
+        payload={"status": result.status, "drift": len(result.drift)},
+    )
+    ctx.db.commit()
+    return result
 
 
 @router.post(

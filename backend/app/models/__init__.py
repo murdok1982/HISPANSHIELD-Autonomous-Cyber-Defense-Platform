@@ -51,6 +51,7 @@ from app.models.core import (
 from app.models.detection_lab import DetectionBacktest, DetectionDataset, DetectionRuleVersion
 from app.models.edge import EdgeGateway, EdgeIngestEvent, EdgeSyncCursor
 from app.models.events import Alert, DetectionRule, IngestSource, SecurityEvent
+from app.models.forensics import EvidenceManifest, LegalHold
 from app.models.incidents import (
     Evidence,
     Incident,
@@ -109,6 +110,7 @@ __all__ = [
     "EdgeIngestEvent",
     "EdgeSyncCursor",
     "Evidence",
+    "EvidenceManifest",
     "Incident",
     "IncidentTimeline",
     "IngestSource",
@@ -122,6 +124,7 @@ __all__ = [
     "KnowledgeEntityAlias",
     "KnowledgeEntityRevision",
     "KnowledgeRelationship",
+    "LegalHold",
     "MCPServer",
     "MCPTool",
     "Membership",
