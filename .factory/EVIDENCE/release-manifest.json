@@ -1,0 +1,100 @@
+{
+  "files": {
+    ".github/workflows/ci.yml": {
+      "present": true,
+      "sha256": "a201a859973ac1083710578ba47657106773484325c568e8199ac43aab6683cb"
+    },
+    "Dockerfile": {
+      "present": true,
+      "sha256": "570107b142de013a2992d2aad0cf0b8e7f0892c19058b536bbe02a7d93000aa3"
+    },
+    "README.md": {
+      "present": true,
+      "sha256": "04a94973e45af4e40ff9eb112013056ca8806351e77646c73d554092dee661b8"
+    },
+    "SECURITY.md": {
+      "present": true,
+      "sha256": "9749e969a7d194a7f669dbe493b55a6e2b9247b91679c3ea11b427cb1767d8de"
+    },
+    "backend/pyproject.toml": {
+      "present": true,
+      "sha256": "fe7ae8cf2357bba9925620679cceb3e394796675b34127fb0ddb7c3409c0b7ac"
+    },
+    "deploy/compose/docker-compose.yml": {
+      "present": true,
+      "sha256": "1bf6aba759770cd701d1fa7964f2029a0f480c5428edc1085e0d078ac1facec0"
+    },
+    "deploy/k8s/manifests.yaml": {
+      "present": true,
+      "sha256": "7eacf1fd2802aefa584f39d48ffbe79bb91085962ab0b9ba1e2f4d92ff17b3d8"
+    },
+    "frontend/package-lock.json": {
+      "present": true,
+      "sha256": "9fcfd052236b3585dcd6d256d1dab95a77ab1a6b2b9d40d60dc4e8731f422d63"
+    },
+    "frontend/package.json": {
+      "present": true,
+      "sha256": "f67bbe44beda5e67251d72930ce415fad1f5dddfdc32327e852d921e31b79190"
+    }
+  },
+  "format": "hispanshield-release-manifest-v1",
+  "generated_at": "2026-12-02T17:59:53.659373+00:00",
+  "git": {
+    "branch": "main",
+    "commit": "fc1b9dea8c9094cce3f3e6bea878caa7f2ed61b3",
+    "dirty": false,
+    "tag": "fc1b9de"
+  },
+  "migrations": {
+    "files": [
+      "0002_hardening.py",
+      "0003_audit_truncate_guard.py",
+      "0004_approval_single_use.py",
+      "0005_break_glass.py",
+      "0006_break_glass_ticket.py",
+      "0007_edge_fingerprint_scope.py",
+      "0008_ingest_replay_scope.py",
+      "0009_recovery_codes.py",
+      "0010_break_glass_dual_control.py",
+      "0011_audit_hmac.py",
+      "0012_outbox.py",
+      "0013_idempotency.py",
+      "0014_invitations.py",
+      "0015_outbox_notify.py",
+      "0016_asset_soft_delete.py",
+      "0017_knowledge_graph.py",
+      "0018_reasoning_engine.py",
+      "0019_agent_runtime.py",
+      "0020_detection_lab.py",
+      "0021_forensic_governance.py",
+      "0022_compliance_intel.py",
+      "0023_trust_anchors.py",
+      "83825cd958ca_initial_schema.py"
+    ],
+    "head": [
+      "0023_trust_anchors"
+    ]
+  },
+  "sbom": {
+    "node.json": {
+      "sha256": "6cc3327d5102ab5d546353d4db1a4a204f0221046da00d9f210790dd763371e3",
+      "size_bytes": 273980
+    },
+    "python.json": {
+      "sha256": "03e6425cc813cdfe83fb1b18910bb290af863116de0d0a7ab34100084c7cc4ac",
+      "size_bytes": 108886
+    }
+  },
+  "signing": {
+    "required_before_release": [
+      "cosign or GPG signature",
+      "SBOM signature",
+      "provenance attestation"
+    ],
+    "status": "not_signed_by_this_script"
+  },
+  "versions": {
+    "backend": "0.1.3",
+    "frontend": "0.1.3"
+  }
+}
