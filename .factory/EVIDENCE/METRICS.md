@@ -5,8 +5,8 @@ script and commit the diff.
 
 | Metric | Value |
 | :--- | --- |
-| `generated_at` | 2026-12-02T17:59:46.890987+00:00 |
-| `git_head` | 9960359 |
+| `generated_at` | 2026-12-02T18:09:50.279817+00:00 |
+| `git_head` | 3cbc308 |
 | `git_dirty` | False |
 | `backend_tests_collected` | 710 |
 | `backend_test_files` | 63 |
@@ -33,4 +33,4 @@ script and commit the diff.
 | `ac_partial` | 29 |
 | `ac_not_verified` | 16 |
 | `docs_present` | 29 |
-| `evidence_files` | 34 |
+| `evidence_files` | 36 |
