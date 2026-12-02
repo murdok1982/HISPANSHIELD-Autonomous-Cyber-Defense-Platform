@@ -58,6 +58,12 @@ from app.models.incidents import (
     PlaybookStep,
     Remediation,
 )
+from app.models.knowledge import (
+    KnowledgeEntity,
+    KnowledgeEntityAlias,
+    KnowledgeEntityRevision,
+    KnowledgeRelationship,
+)
 from app.models.operations import IdempotencyRecord, OutboxEvent
 from app.models.ti import ThreatActor, ThreatIndicator, TIFeed
 
@@ -102,6 +108,10 @@ __all__ = [
     "KillSwitch",
     "KnowledgeChunk",
     "KnowledgeDocument",
+    "KnowledgeEntity",
+    "KnowledgeEntityAlias",
+    "KnowledgeEntityRevision",
+    "KnowledgeRelationship",
     "MCPServer",
     "MCPTool",
     "Membership",

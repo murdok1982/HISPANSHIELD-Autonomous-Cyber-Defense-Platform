@@ -42,6 +42,7 @@ READ_ONLY = {
     "edge:read",
     "mcp:read",
     "defence:read",
+    "graph:read",
 }
 
 _ORG_ADMIN_MODULES = (
@@ -70,6 +71,7 @@ _ORG_ADMIN_MODULES = (
     "apikey",
     "notification",
     "settings",
+    "graph",
 )
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
@@ -101,6 +103,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "user:read",
         "edge:write",
         "mcp:write",
+        "graph:write",
     },
     "soc_analyst": {
         *READ_ONLY,
@@ -139,6 +142,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "ai:use",
         "report:generate",
         "notification:read",
+        "graph:write",
     },
     "vulnerability_manager": {
         *READ_ONLY,
@@ -218,6 +222,8 @@ ALL_PERMISSIONS: list[dict[str, str]] = [
     {"key": "edge:write", "description": "Enroll, configure and revoke gateways"},
     {"key": "settings:write", "description": "Modify platform settings"},
     {"key": "notification:read", "description": "Read notifications"},
+    {"key": "graph:read", "description": "Read the temporal cyber knowledge graph"},
+    {"key": "graph:write", "description": "Add entities and evidence-backed relationships to the graph"},
 ]
 
 
