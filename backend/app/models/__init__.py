@@ -31,6 +31,11 @@ from app.models.compliance import (
     ControlEvidenceLink,
     Report,
 )
+from app.models.compliance_intel import (
+    DataProtectionImpactAssessment,
+    NIS2Notification,
+    ProcessingActivity,
+)
 from app.models.connectors import Connector, ConnectorErrorRecord, ConnectorRun, MCPServer, MCPTool, ToolExecution
 from app.models.core import (
     ApiToken,
@@ -98,6 +103,7 @@ __all__ = [
     "ComplianceControlStatus",
     "ComplianceFramework",
     "Connector",
+    "DataProtectionImpactAssessment",
     "ConnectorErrorRecord",
     "ConnectorRun",
     "ControlEvidenceLink",
@@ -128,8 +134,10 @@ __all__ = [
     "MCPServer",
     "MCPTool",
     "Membership",
+    "NIS2Notification",
     "Notification",
     "OTDevice",
+    "ProcessingActivity",
     "Organization",
     "OutboxEvent",
     "Playbook",

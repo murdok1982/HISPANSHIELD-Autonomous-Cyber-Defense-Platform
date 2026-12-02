@@ -516,3 +516,9 @@ def compliance_summary(ctx: RequestContext = Depends(require_permission("complia
         average_score=round(sum(scores) / len(scores), 1) if scores else None,
         disclaimer=DISCLAIMER,
     )
+
+
+# European compliance intelligence routes (NIS2, RoPA, DPIA, evidence expiry).
+from app.modules.compliance.intel_router import router as intel_router  # noqa: E402
+
+router.include_router(intel_router)
