@@ -387,3 +387,61 @@ La corrección de mayor retorno no es escribir más features, sino **alinear el 
 8. **Riesgo de escala**: rate limit con lock por request, detección en la transacción de ingesta, `LIKE '%q%'` sin usar el FTS, RAG O(n) sobre JSONB.
 9. **Seguridad**: recovery codes ausentes, 12 MEDIUM abiertos (SSRF, replay, lockout, guardrails de autonomía).
 10. **La prioridad P0 es honestidad + operabilidad**: alinear docs, desplegar workers, unificar contrato y filtrar el catálogo de acciones.
+
+---
+
+## 6. ACTUALIZACIÓN 1.0 (2026-12-02) — estado tras la ola de evolución
+
+Esta sección **no borra** el análisis histórico anterior; lo actualiza con lo
+realmente implementado y verificado en esta ola. El repositorio sigue siendo un
+**monolito modular FastAPI**; no se introdujo ninguna base de datos nueva.
+
+### 6.1 Motores cerrados con evidencia ejecutable
+
+| Motor | Antes | Ahora | Verificación |
+| :--- | :--- | :--- | :--- |
+| 05 Knowledge Graph | Inexistente | `kg_entities`, `kg_entity_revisions`, `kg_entity_aliases`, `kg_relationships` temporales; traversal ≤4, as-of, contradicciones assert/deny, merge y proyección | `tests/integration/test_graph.py` (7) |
+| 07 Evidence Reasoning | Inexistente | `reasoning_claims`, `reasoning_evidence`, `claim_evidence_links`; grounding, citas, revisión independiente | `tests/integration/test_reasoning.py` (6) |
+| 06 Durable Agent Runtime | `AgentRun` síncrono | `agent_executions`, steps y eventos; leases, checkpoints, budgets, retry, DLQ, resume, worker | `tests/integration/test_agent_runtime.py` (7) |
+| 03 Detection Laboratory | `version` entero y test puntual | datasets etiquetados, backtests con TP/FP/FN/TN y P/R/F1/FPR/FNR, versiones, aprobación ligada a hash y promoción explícita | `tests/integration/test_detection_lab.py` (5) |
+| 15 Forensic Governance | Solo hash/custodia/export | legal hold, manifiestos firmados, detección de drift y tamper | `tests/integration/test_forensic_governance.py` (5) |
+| 16 Compliance Intelligence | Catálogos y evaluaciones | NIS2 24/72h/mes, RoPA, DPIA con doble revisor, caducidad de evidencias y gaps | `tests/integration/test_compliance_intel.py` (6) |
+| Trust layer | Checkpoint HMAC sin anclaje | anclaje externo con hash canónico, verificación de firma, trust summary y build info | `tests/integration/test_trust.py` (5) |
+
+### 6.2 Brechas que siguen abiertas (sin adornos)
+
+| Brecha | Estado | Motivo |
+| :--- | :--- | :--- |
+| Cloud CSPM real (AWS/Azure/GCP/OpenStack) | **ROADMAP** | No hay adaptadores cloud read-only ni credenciales probadas; no se anuncia soporte |
+| Protocolos OT/ICS activos | **PASSIVE_ONLY** | Se mantiene inventario pasivo; ninguna escritura/control industrial |
+| Edge signed bundles / firmware / cert rotation | **PARTIAL** | SQLite WAL + HMAC existentes; firma de bundles y rotación aún no verificadas |
+| Model registry evaluation/drift | **PARTIAL** | Registro y routing existen; evaluación científica y drift no |
+| Hybrid RAG (BM25 + RRF + reranker) | **ROADMAP** | RAG actual es recuperación local por embeddings hash |
+| Scientific AI evaluation lab | **ROADMAP** | Sólo métricas de detección están implementadas |
+| Supply-chain artifact signing | **PARTIAL** | SBOM evidenciado; manifiesto de release añadido; ceremonia de firma no ejecutada |
+| Runtime Docker/K8s | **NOT RUN** | Docker no está instalado en el entorno de auditoría |
+| Benchmark 100k | **NOT RUN** | Sólo 5k medido de forma reproducible |
+| Revisión independiente externa | **NOT RUN** | La revisión sigue siendo interna |
+| Particiones/retención de eventos | **PENDING** | No se introdujeron particiones en esta ola |
+| `repository.py` por dominio | **PENDING** | Persiste SQL inline; no se refactorizó para no romper contratos |
+
+### 6.3 Decisiones arquitectónicas de esta ola
+
+1. **PostgreSQL como grafo**: se rechaza Neo4j; tablas tipadas + índices
+   parciales + CTE/BFS acotado cubren el caso de uso sin nueva infraestructura.
+2. **Runtime de agentes separado del broker**: los handlers son consultas
+   read-only; cualquier acción privilegiada sigue exigiendo política,
+   aprobación y broker.
+3. **Versionado inmutable**: relaciones, claims aceptados, versiones de reglas
+   y manifiestos no se sobrescriben; se añade una nueva versión y se enlaza.
+4. **Aprobación ligada a artefacto**: una versión de regla sólo se aprueba si el
+   backtest evalúa exactamente el mismo hash de definición.
+5. **Offline-first sin mentir**: los estados `not_run_in_runtime` y `ROADMAP` se
+   muestran en API/UI en lugar de simular capacidades.
+
+### 6.4 Riesgo estructural dominante
+
+El acoplamiento `assets` como shared kernel y el SQL inline en routers siguen
+existiendo. No se abordaron en esta ola porque un refactor masivo habría
+aumentado el riesgo de regresión sin mejorar ninguna capacidad verificable. Se
+mantiene como deuda P2 con tests de contrato antes de extraer repositorios.

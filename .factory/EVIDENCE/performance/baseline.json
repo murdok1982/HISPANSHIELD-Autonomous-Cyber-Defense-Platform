@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-02T17:54:57.466462+00:00",
+  "events_target": 5000,
+  "entities_target": 500,
+  "database": "PostgreSQL (local)",
+  "insert": {
+    "events": 5000,
+    "seconds": 0.44,
+    "events_per_second": 11362.1
+  },
+  "queries": {
+    "count_by_org": {
+      "p50_ms": 1.662,
+      "p95_ms": 2.242,
+      "max_ms": 4.987,
+      "mean_ms": 1.895
+    },
+    "recent_50": {
+      "p50_ms": 1.711,
+      "p95_ms": 2.02,
+      "max_ms": 5.048,
+      "mean_ms": 1.906
+    },
+    "severity_aggregation": {
+      "p50_ms": 1.678,
+      "p95_ms": 2.001,
+      "max_ms": 2.849,
+      "mean_ms": 1.754
+    },
+    "ilike_search": {
+      "p50_ms": 1.746,
+      "p95_ms": 1.969,
+      "max_ms": 3.019,
+      "mean_ms": 1.766
+    }
+  },
+  "graph_build": {
+    "entities": 500,
+    "relationships": 499,
+    "seconds": 2.074,
+    "pairs_per_second": 240.6
+  },
+  "graph_queries": {
+    "traverse_depth_2": {
+      "p50_ms": 3.918,
+      "p95_ms": 5.844,
+      "max_ms": 5.844,
+      "mean_ms": 4.141
+    },
+    "stats": {
+      "p50_ms": 52.57,
+      "p95_ms": 56.13,
+      "max_ms": 58.492,
+      "mean_ms": 53.169
+    }
+  }
+}

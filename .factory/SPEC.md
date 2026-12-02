@@ -614,3 +614,35 @@ está verificada por la suite descrita en `docs/implementation-status.md` y
 aplazados están marcados `[!]` con motivo y no se presentan como funcionales.
 Este documento no debe interpretarse como certificación de producto ni de
 cumplimiento regulatorio.
+
+---
+
+## 8. HISPANSHIELD 1.0 — CRITERIOS DE ACEPTACIÓN DE LA OLA DE INTELIGENCIA
+
+> Añadidos 2026-12-02. Numeración nueva; no se reutiliza ni se reinterpreta
+> ningún `AC` anterior. Todos tienen test ejecutado salvo los marcados PARTIAL.
+
+| AC | Criterio | Estado | Test |
+| :--- | :--- | :--- | :--- |
+| `AC-125` | Las entidades del grafo son únicas por `(org, tipo, clave)` y mantienen revisión histórica al cambiar atributos. | `[x]` | `test_graph.py::test_entity_upsert_is_idempotent_and_revisioned` |
+| `AC-126` | Toda relación es temporal y versionada; una reobservación idéntica no crea filas y un cambio material cierra la versión anterior. | `[x]` | `test_graph.py::test_relationship_versioning_preserves_history` |
+| `AC-127` | La travesía es acotada (profundidad ≤ 4, nodos ≤ 500) y soporta consultas `as_of`. | `[x]` | `test_graph.py::test_traversal_respects_depth_relations_and_as_of` |
+| `AC-128` | Una afirmación y su negación activas sobre el mismo par/tipo se reportan como contradicción determinista. | `[x]` | `test_graph.py::test_contradictions_detect_asserted_and_denied_claims` |
+| `AC-129` | La proyección del inventario es idempotente y genera rutas de ataque acotadas hacia activos críticos. | `[x]` | `test_graph.py::test_projection_and_attack_paths` |
+| `AC-130` | Un hecho u observación no se acepta sin evidencia válida de soporte. | `[x]` | `test_reasoning.py::test_fact_requires_independent_review_and_supporting_evidence` |
+| `AC-131` | Evidencia contradictoria impide la aceptación y marca el claim para revisión. | `[x]` | `test_reasoning.py::test_refuting_evidence_forces_review_and_contradiction` |
+| `AC-132` | Las fuentes externas exigen HTTPS y hash SHA-256; las citas inválidas se marcan y penalizan. | `[x]` | `test_reasoning.py::test_external_citations_require_https_and_hash` |
+| `AC-133` | Ningún autor puede aprobar su propio claim, DPIA o versión de regla. | `[x]` | `test_reasoning.py`, `test_compliance_intel.py`, `test_detection_lab.py` |
+| `AC-134` | Una ejecución de agente sobrevive a un lease expirado sin repetir pasos completados y respeta presupuestos. | `[x]` | `test_agent_runtime.py` |
+| `AC-135` | Un fallo persistente termina en dead-letter y sólo se reencola mediante una acción explícita auditada. | `[x]` | `test_agent_runtime.py::test_failure_retries_then_dead_letters_and_can_be_reconciled` |
+| `AC-136` | Un backtest calcula TP/FP/FN/TN, precisión, recall, F1, FPR y FNR sobre eventos etiquetados del tenant. | `[x]` | `test_detection_lab.py::test_backtest_computes_precision_recall_and_confusion` |
+| `AC-137` | Aprobar una versión no la despliega; la promoción es una acción separada y sólo acepta versiones aprobadas ligadas al hash del backtest. | `[x]` | `test_detection_lab.py::test_version_requires_independent_approval_then_explicit_promotion` |
+| `AC-138` | NIS2 exige secuencia 24h → 72h → informe final → cierre y marca retrasos reales. | `[x]` | `test_compliance_intel.py::test_nis2_tracker_enforces_sequence_and_deadlines` |
+| `AC-139` | Un legal hold impide operaciones destructivas y un manifiesto firmado detecta tamper y drift de evidencia. | `[x]` | `test_forensic_governance.py` |
+| `AC-140` | Un anclaje externo sólo verifica si coinciden el hash canónico y la firma del checkpoint; un checkpoint manipulado falla. | `[x]` | `test_trust.py` |
+| `AC-141` | El laboratorio de detección y el runtime de agentes no pueden ejecutar acciones privilegiadas. | `[x]` | revisión de allowlist + tests de runtime; broker no importado |
+| `AC-142` | Cloud CSPM, OT activo, firma de artefactos y runtime K8s no se anuncian hasta estar verificados. | `PARTIAL` | matrices de estado + docs; implementación pendiente |
+| `AC-143` | Existe un benchmark reproducible de 5k eventos/500 entidades; 100k queda pendiente. | `[x]` (5k) / `[B]` (100k) | `scripts/benchmark_baseline.py` |
+
+**Regla:** `AC-142` y `AC-143 (100k)` permanecen parciales/bloqueados y por tanto
+el producto **no se declara PRODUCTION READY**.

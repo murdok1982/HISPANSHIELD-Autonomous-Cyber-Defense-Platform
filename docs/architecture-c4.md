@@ -248,3 +248,22 @@ flowchart LR
 ## 9. MANTENIMIENTO DEL DOCUMENTO
 
 Actualizar al cambiar: contenedores, fronteras, flujo de acción o topología de despliegue. Cada cambio requiere ADR y actualización de `ARCHITECTURE.md §2`.
+
+## HISPANSHIELD 1.0 — nuevos contenedores lógicos (2026-12-02)
+
+No se añaden contenedores de infraestructura. Se añaden módulos y tablas dentro
+del monolito modular:
+
+- **Knowledge Graph** (motor 05): `kg_*`, API `/graph`.
+- **Evidence Reasoning** (motor 07): `reasoning_*`, API `/reasoning`.
+- **Durable Agent Runtime** (motor 06): `agent_executions*`, API
+  `/agent-runtime`, worker `app.workers.agent_runtime_worker`.
+- **Detection Laboratory** (motor 03): `detection_*`, API `/siem/lab`.
+- **Forensic Governance** (motor 15): `legal_holds`, `evidence_manifests`.
+- **Compliance Intelligence** (motor 16): `nis2_notifications`,
+  `processing_activities`, `dpia_assessments`; extensión de
+  `control_evidence_links`.
+- **Trust Center**: `audit_checkpoint_anchors`, API `/trust`.
+
+Los seis espacios UI consumen estas APIs. El resto de la topología (API,
+PostgreSQL, worker, edge gateway) se mantiene.

@@ -4,6 +4,51 @@ All notable changes to HISPANSHIELD are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning once a stable API is
 declared.
 
+## [Unreleased — HISPANSHIELD 1.0 engine wave] — 2026-12-02
+
+### Added
+
+- **Temporal knowledge graph** (`kg_entities`, revisions, aliases,
+  `kg_relationships`): validity windows, versioning, assert/deny contradictions,
+  bounded traversal, `as_of`, attack paths, idempotent inventory projection and
+  explicit entity merge. 7 integration tests.
+- **Evidence reasoning engine** (`reasoning_claims`, `reasoning_evidence`,
+  `claim_evidence_links`): fact/observed/inference/hypothesis/unknown/
+  contradiction, citation validation, grounding and independent review. 6 tests.
+- **Durable agent runtime** (`agent_executions`, steps, events): leases,
+  checkpoints, budgets (steps/tools/time/tokens), retry, dead-letter,
+  cancellation, resume, reconciliation and worker. Read-only handlers only. 7 tests.
+- **Detection laboratory** (`detection_datasets`, `detection_rule_versions`,
+  `detection_backtests`): labelled backtests with precision/recall/F1/FPR/FNR,
+  definition-hash-bound approval and explicit promotion. 5 tests.
+- **Forensic governance**: legal holds, signed evidence manifests, tamper and
+  drift detection. 5 tests.
+- **Compliance intelligence**: NIS2 24/72h/1-month tracker, RoPA, DPIA with two
+  independent decisions, control evidence expiry and gaps. 6 tests.
+- **Trust center**: canonical checkpoint export, external anchors, verification,
+  integrity summary and build provenance. 5 tests.
+- Six frontend workspaces: knowledge graph, reasoning, agent runtime, detection
+  lab, compliance intelligence and trust center.
+- Reproducible 5k benchmark (`scripts/benchmark_baseline.py`) and release
+  manifest/verifier (`scripts/release_manifest.py`,
+  `scripts/verify_release_manifest.py`).
+- Documentation: baseline audit, implementation inventory, security gap
+  analysis, performance baseline, AI/OT/autonomy/connector security, deployment
+  guide and disaster recovery.
+
+### Changed
+
+- Backend suite 669 → **710 tests**; migrations 16 → **23**.
+- New RBAC permissions: `graph`, `reasoning`, `agent_runtime`, `detection`.
+
+### Security
+
+- Every new route is tenant scoped and audited.
+- No LLM participates in authorization, scoring or promotion.
+- The agent runtime cannot reach the Execution Broker.
+- Residual HIGH items remain operational: key custody/WORM and DB superuser
+  bypass of legal hold. See `.factory/SECURITY_GAP_ANALYSIS.md`.
+
 ## [0.1.3] — 2026-11-26 — Remediation wave: CI recovery, fresh install and closed gaps
 
 ### Fixed

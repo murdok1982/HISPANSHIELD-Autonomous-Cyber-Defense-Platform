@@ -1,8 +1,8 @@
 # AUTONOMOUS EXECUTION BACKLOG
 
 - **Project Name:** HISPANSHIELD — Autonomous Cyber Defence Platform
-- **Current Phase:** `PHASE_14 — remediation wave (0.1.3)`
-- **Progress:** `143 / 176` tasks verified (`81.3%`) · `33` deferred/blocked · `0` in progress · release candidate 0.1.3
+- **Current Phase:** `PHASE_15 — HISPANSHIELD 1.0 intelligence wave`
+- **Progress:** `159 / 194` tasks verified (`82.0%`) · `35` deferred/blocked · `0` in progress · release candidate 0.1.3 + 1.0 engines
 - **State Legend:**
   - `- [ ]` Pending (Listo para ejecutar)
   - `- [~]` In Progress (Asignado a subagente activo)
@@ -1481,3 +1481,83 @@ A4, durable agent runs, Firefox/WebKit E2E, Docker/K8s runtime, performance
 benchmarks, air-gapped install and a truly independent external review remain
 open. This is a pilot-ready evidence-backed release candidate, not a
 production-ready claim.
+
+
+---
+
+## PHASE 15 — HISPANSHIELD 1.0 INTELLIGENCE WAVE (2026-12-02)
+
+> Every task below has an executable regression suite committed with the code.
+> Nothing is marked verified because a file exists.
+
+- [x] **GRAPH-01:** Temporal cyber knowledge graph with entities, revisions, aliases, versioned relationships, assert/deny contradictions, bounded traversal, as-of queries, attack paths and idempotent inventory projection.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_graph.py` -> **7 passed**
+  - **Retries:** `0/3`
+
+- [x] **REASON-01:** Evidence reasoning engine: claims (fact/observed/inference/hypothesis/unknown/contradiction), provenance-backed evidence, citation validation, grounded acceptance and independent review.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_reasoning.py` -> **6 passed**
+  - **Retries:** `0/3`
+
+- [x] **RUNTIME-01:** Durable agent runtime: executions, idempotent steps, leases, checkpoints, budgets, retry/backoff, dead-letter queue, cancellation, resume, reconciliation and dedicated worker.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_agent_runtime.py` -> **7 passed**
+  - **Retries:** `0/3`
+
+- [x] **LAB-01:** Detection laboratory: labelled datasets, event-level and threshold backtests, precision/recall/F1/FPR/FNR, version snapshots, hash-bound approval and explicit promotion.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_detection_lab.py` -> **5 passed**
+  - **Retries:** `0/3`
+
+- [x] **FORENSIC-01:** Legal holds (case/evidence), fail-closed destructive guard, signed integrity manifests, manifest tamper and evidence drift detection.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_forensic_governance.py` -> **5 passed**
+  - **Retries:** `0/3`
+
+- [x] **COMPLIANCE-01:** NIS2 24/72h/1-month tracker, RoPA, DPIA with two independent decisions, control evidence expiry and per-assessment evidence gaps.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_compliance_intel.py tests/integration/test_compliance.py` -> **22 passed**
+  - **Retries:** `0/3`
+
+- [x] **TRUST-01:** Canonical checkpoint export, external anchors (WORM/file/HTTP/ledger/manual), anchor verification, trust summary and build provenance.
+  - **Verification:** `cd backend && pytest -q tests/integration/test_trust.py` -> **5 passed**
+  - **Retries:** `0/3`
+
+- [x] **SUPPLY-01:** Reproducible release manifest and verifier for versions, lockfiles, migrations, deploy manifests and SBOM hashes.
+  - **Verification:** `python3 scripts/release_manifest.py && python3 scripts/verify_release_manifest.py .factory/EVIDENCE/release-manifest.json`
+  - **Retries:** `0/3`
+
+- [x] **UI-01:** Knowledge graph workspace (stats, entity search, create, detail, revisions, relationships, contradictions, projection).
+  - **Verification:** `cd frontend && node node_modules/typescript/bin/tsc -b --force && node node_modules/vite/bin/vite.js build`
+  - **Retries:** `0/3`
+
+- [x] **UI-02:** Evidence reasoning workspace (claims, evidence, link, grounding, review, contradictions).
+  - **Verification:** same TypeScript strict build
+  - **Retries:** `0/3`
+
+- [x] **UI-03:** Agent runtime workspace (executions, plan, run, resume, cancel, reconcile, steps/events).
+  - **Verification:** same TypeScript strict build
+  - **Retries:** `0/3`
+
+- [x] **UI-04:** Detection laboratory workspace (datasets, backtests, versions, approval, promotion).
+  - **Verification:** same TypeScript strict build
+  - **Retries:** `0/3`
+
+- [x] **UI-05:** Compliance intelligence workspace (NIS2, RoPA, DPIA, evidence expiry).
+  - **Verification:** same TypeScript strict build
+  - **Retries:** `0/3`
+
+- [x] **UI-06:** Trust center workspace (summary, build info, checkpoints, anchors, verification).
+  - **Verification:** same TypeScript strict build
+  - **Retries:** `0/3`
+
+- [x] **PERF-01:** Reproducible 5k event / 500 entity benchmark with query latency percentiles and graph traversal timing.
+  - **Verification:** `python3 scripts/benchmark_baseline.py --events 5000` -> `.factory/EVIDENCE/performance/baseline.json`
+  - **Retries:** `0/3`
+
+- [x] **DOC-01:** Baseline audit, implementation inventory, security gap analysis, performance baseline, deployment/DR/AI/OT/autonomy/connector/release documentation.
+  - **Verification:** files present; claims cross-checked against executed suites
+  - **Retries:** `0/3`
+
+- [B] **PERF-100K:** 100 000 asset/event benchmark and partition/retention validation.
+  - **Blocker:** requires dedicated benchmark window and dataset generation beyond this audit; not executed.
+  - **Retries:** `0/3`
+
+- [B] **DEPLOY-RUNTIME-1.0:** Real Docker/Kubernetes rollout, upgrade, rollback and disaster recovery rehearsal.
+  - **Blocker:** Docker/Kubernetes runtime not installed in this environment.
+  - **Retries:** `0/3`

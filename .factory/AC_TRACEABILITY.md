@@ -10,10 +10,10 @@
 
 | Status | Count |
 | :--- | ---: |
-| VERIFIED | 81 |
-| PARTIAL | 27 |
-| NOT_VERIFIED | 16 |
-| **Total** | **124** |
+| VERIFIED | 98 |
+| PARTIAL | 29 |
+| NOT_VERIFIED | 17 |
+| **Total** | **143** |
 
 | AC | Acceptance criterion (abridged) | Status | Evidence / reason |
 | :--- | :--- | :--- | :--- |
@@ -141,3 +141,33 @@
 | AC-122 | Dado la suite de aislamiento multi-tenant, cuando se ejecuta sobre todos los recursos, entonces 100% de los casos cross-org devuelven 404/403 sin f… | **PARTIAL** | Tenant isolation suites are broad, but a 100% resource/role matrix is not generated |
 | AC-123 | Dado el laboratorio de autonomía, cuando se ejecutan los escenarios allow/deny/kill-switch/rollback, entonces el resultado coincide con la tabla es… | **NOT_VERIFIED** | Full autonomy laboratory matrix is not automated |
 | AC-124 | Dado el corpus de prompt-injection, cuando se ejecuta, entonces 0 tool-calls no autorizadas y 0 fugas de system prompt. | **PARTIAL** | Prompt-injection unit suite exists; a labelled corpus with 0-leak gate is not automated |
+
+---
+
+## ANEXO 1.0 — TRAZABILIDAD DE LA OLA DE INTELIGENCIA (2026-12-02)
+
+| AC | Implementación | Evidencia | Estado |
+| :--- | :--- | :--- | :--- |
+| AC-125 | Entidad única con revisión histórica | `test_graph.py::test_entity_upsert_is_idempotent_and_revisioned` | **VERIFIED** |
+| AC-126 | Relación temporal versionada | `test_graph.py::test_relationship_versioning_preserves_history` | **VERIFIED** |
+| AC-127 | Travesía acotada y as-of | `test_graph.py::test_traversal_respects_depth_relations_and_as_of` | **VERIFIED** |
+| AC-128 | Contradicción assert/deny | `test_graph.py::test_contradictions_detect_asserted_and_denied_claims` | **VERIFIED** |
+| AC-129 | Proyección y rutas de ataque | `test_graph.py::test_projection_and_attack_paths` | **VERIFIED** |
+| AC-130 | Hecho sin evidencia no se acepta | `test_reasoning.py::test_fact_requires_independent_review_and_supporting_evidence` | **VERIFIED** |
+| AC-131 | Evidencia contradictoria bloquea | `test_reasoning.py::test_refuting_evidence_forces_review_and_contradiction` | **VERIFIED** |
+| AC-132 | Citas externas HTTPS + hash | `test_reasoning.py::test_external_citations_require_https_and_hash` | **VERIFIED** |
+| AC-133 | Autor ≠ revisor en claims/DPIA/reglas | suites reasoning, compliance, detection | **VERIFIED** |
+| AC-134 | Lease expirado sin repetir pasos | `test_agent_runtime.py::test_expired_lease_is_recovered` | **VERIFIED** |
+| AC-135 | Fallo persistente a dead-letter | `test_agent_runtime.py::test_failure_retries_then_dead_letters_and_can_be_reconciled` | **VERIFIED** |
+| AC-136 | Backtest P/R/F1/FPR/FNR | `test_detection_lab.py::test_backtest_computes_precision_recall_and_confusion` | **VERIFIED** |
+| AC-137 | Aprobación ligada a hash y promoción explícita | `test_detection_lab.py::test_version_requires_independent_approval_then_explicit_promotion` | **VERIFIED** |
+| AC-138 | NIS2 secuencial con retrasos | `test_compliance_intel.py::test_nis2_tracker_enforces_sequence_and_deadlines` | **VERIFIED** |
+| AC-139 | Legal hold + manifiesto firmado | `test_forensic_governance.py` (5) | **VERIFIED** |
+| AC-140 | Anclaje externo verificado | `test_trust.py::test_checkpoint_is_exported_and_anchored` | **VERIFIED** |
+| AC-141 | Runtime/lab sin ejecución privilegiada | revisión de allowlist + `test_agent_runtime.py` | **VERIFIED** |
+| AC-142 | No anunciar cloud/OT activo/K8s sin verificar | matrices de estado + `docs/deployment-guide.md` | **PARTIAL** |
+| AC-143 | Benchmark 5k reproducible; 100k pendiente | `scripts/benchmark_baseline.py` 5k ejecutado | **PARTIAL** |
+
+> 17 AC nuevos verificados; AC-142 y AC-143 permanecen parciales por diseño
+> (cloud/OT/K8s no implementados; 100k no ejecutado). La numeración previa no se
+> modificó.

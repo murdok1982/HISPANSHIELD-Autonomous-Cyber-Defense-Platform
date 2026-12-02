@@ -610,3 +610,48 @@ Kill switches evaluados **antes** de cada paso del broker (no solo al encolar), 
 | — | — | — | Sin bloqueos registrados (fase de especificación) | — | — | — |
 
 **Umbral:** 3 fallos consecutivos de `@qa-verifier` sobre la misma tarea → `- [!]` + ADR obligatorio. El contador se reinicia solo tras un ADR aceptado y replanificación.
+
+---
+
+## 8. HISPANSHIELD 1.0 — MOTORES DE INTELIGENCIA (2026-12-02)
+
+Se mantiene el monolito modular y PostgreSQL como sistema de registro. Los
+nuevos motores son módulos del backend, sin microservicios ni base de datos
+adicional.
+
+```
+API /graph                 API /reasoning            API /agent-runtime
+      │                         │                          │
+ kg_entities               reasoning_claims          agent_executions
+ kg_entity_revisions       reasoning_evidence        agent_execution_steps
+ kg_entity_aliases         claim_evidence_links      agent_execution_events
+ kg_relationships                 │                          │
+      │                          └── claims ↔ evidence       └── read-only handlers
+      └── projection from assets/vulns/incidents/indicators
+
+API /siem/lab              API /compliance/...       API /forensics + /trust
+      │                          │                          │
+ detection_datasets         nis2_notifications        legal_holds
+ detection_rule_versions    processing_activities     evidence_manifests
+ detection_backtests        dpia_assessments          audit_checkpoint_anchors
+      │                          │                          │
+ aprobación ligada a hash   plazos 24/72h/mes          firma HMAC + anclaje
+ promoción explícita        SoD en DPIA               detección de drift
+```
+
+### 8.1 Invariantes
+
+1. Toda fila nueva lleva `org_id`; ninguna consulta puede cruzar tenants.
+2. Toda escritura auditada usa `ctx.audit`; los secretos se redactan.
+3. Ningún LLM decide autorización, puntuación o promoción.
+4. El runtime de agentes sólo ejecuta handlers read-only; el broker sigue siendo
+   el único camino de ejecución privilegiada.
+5. Aprobar artefactos no los despliega: la promoción es explícita y auditada.
+6. Los estados `ROADMAP`, `PASSIVE_ONLY` y `NOT RUN` se declaran en API/docs.
+7. PostgreSQL es la fuente de verdad; los nuevos motores no introducen otra BD.
+
+### 8.2 Migraciones
+
+`0017_knowledge_graph`, `0018_reasoning_engine`, `0019_agent_runtime`,
+`0020_detection_lab`, `0021_forensic_governance`, `0022_compliance_intel`,
+`0023_trust_anchors`. Todas aplicadas en PostgreSQL 18.6 durante la verificación.

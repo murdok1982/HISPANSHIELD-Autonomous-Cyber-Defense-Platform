@@ -190,7 +190,7 @@ def _tasks() -> tuple[int, int, int, int]:
     pending = len(re.findall(r"^- \[ \]", text, re.M))
     in_progress = len(re.findall(r"^- \[~\]", text, re.M))
     verified = len(re.findall(r"^- \[x\]", text, re.M))
-    deferred = len(re.findall(r"^- \[!\]", text, re.M))
+    deferred = len(re.findall(r"^- \[(?:!|B|-)\]", text, re.M))
     return pending + in_progress + verified + deferred, verified, deferred, pending + in_progress
 
 

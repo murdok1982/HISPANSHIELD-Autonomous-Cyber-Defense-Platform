@@ -93,3 +93,32 @@ data for research.
   requires the extension points documented in the ADRs.
 - Local AI requires an operator-provided model runtime. Without one, AI
   endpoints return an explicit unavailability error.
+
+## 1.0 engine wave — additional security notes
+
+### New trusted boundaries
+
+- **Knowledge graph:** org-scoped entities/relationships, bounded traversal
+  (depth ≤ 4, nodes ≤ 500), explicit assert/deny contradictions. An authorized
+  insider can still add low-confidence data; evidence references are required
+  for high-quality graph edges but not cryptographically signed.
+- **Evidence reasoning:** external citations must be HTTPS and SHA-256 pinned,
+  but the platform never fetches them (no SSRF). A claim fact cannot be accepted
+  without valid support; the author cannot approve their own claim.
+- **Agent runtime:** only deterministic read-only handlers exist. It has no
+  broker access, no action catalogue and no write path. Executions are bounded by
+  steps, tool calls, seconds and tokens; leases and DLQ prevent infinite loops.
+- **Detection laboratory:** approval is bound to the exact definition hash of a
+  backtest; promotion is a separate explicit action; no auto-deploy.
+- **Forensics:** legal holds fail closed in service helpers; manifests are
+  HMAC-signed only when `HS_AUDIT_HMAC_KEY` is configured. Legal holds do not
+  protect against a database superuser — restrict DB ownership and use WORM.
+- **Trust center:** external anchors prove the canonical checkpoint payload and
+  signature locally; they cannot prove the external copy still exists.
+
+### Reporting focus for this wave
+
+Please report if you can: cross-tenant access on any new route, approval bypass,
+runtime reachability of a privileged action, citation spoofing, manifest
+signature bypass, legal-hold bypass at the application layer, or detection
+promotion without an approved matching backtest.

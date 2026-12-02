@@ -843,3 +843,45 @@ truly independent review; the same auditor re-verified the changes.
 The following remain absent and must not be described as available: cloud CSPM,
 Nessus/OpenVAS/Trivy importers, legal hold, monthly event partitions, A4 actions,
 durable agent-run resume, OIDC/SAML login and an external WORM audit sink.
+
+---
+
+## ANEXO 1.0 — AUDITORÍA DE LOS NUEVOS MOTORES (2026-12-02)
+
+**Alcance:** graph, reasoning, agent runtime, detection lab, forensic governance,
+compliance intelligence, trust anchors y sus 6 pantallas.
+
+### Controles verificados por test
+
+- **Tenant isolation:** cada nueva ruta devuelve 404/lista vacía para otro
+  tenant (graph, reasoning, runtime, detection, forensics, compliance, trust).
+- **Separación de funciones:** autor ≠ revisor en claims, DPIA y versiones de
+  regla. Probado.
+- **No auto-deploy:** aprobar una versión no cambia la regla; la promoción es
+  explícita y auditada. Probado.
+- **No ejecución privilegiada desde agentes:** sólo 7 handlers read-only; el
+  runtime no importa el broker. Revisado + tests.
+- **Presupuestos:** pasos, tool calls, segundos y tokens; DLQ y lease recovery
+  probados.
+- **Integridad forense:** manifiesto hash-addressed, firma HMAC opcional,
+  detección de tamper y drift; legal hold bloquea helpers destructivos.
+- **Auditoría:** todas las mutaciones llaman `ctx.audit`; payloads sin secretos.
+- **Entradas:** `StrictModel(extra=forbid)`, límites de tamaño de JSON, listas y
+  profundidad; sin SQL concatenado ni fetch externo.
+
+### Hallazgos abiertos (no bloquean la ola, sí la GA)
+
+| ID | Severidad | Hallazgo | Estado |
+| :--- | :--- | :--- | :--- |
+| SEC-1.0-01 | HIGH | Manifiesto sin firma si falta `HS_AUDIT_HMAC_KEY`; custodia de clave externa no verificada. | OPEN (operacional) |
+| SEC-1.0-02 | HIGH | Legal hold y WORM son controles de aplicación; un superusuario de BD puede saltarlos. | OPEN (operacional) |
+| SEC-1.0-03 | MEDIUM | Sin cuota global de concurrencia para ejecuciones de agentes. | OPEN |
+| SEC-1.0-04 | MEDIUM | Hash de evidencia aportado por el llamante; no hay firma de colector. | OPEN |
+| SEC-1.0-05 | MEDIUM | Aprobación DPIA basada en identidad de cuenta, no en firma criptográfica. | OPEN |
+| SEC-1.0-06 | MEDIUM | Aprobación de detección sin mínimo de muestras etiquetadas. | OPEN |
+| SEC-1.0-07 | MEDIUM | Persistencia del anclaje externo no verificable por la plataforma. | OPEN |
+| SEC-1.0-08 | LOW | Sin rate limit dedicado en graph/detection lab. | OPEN |
+
+**Veredicto de la ola:** no se introducen CRITICAL. Los HIGH son operacionales
+(custodia de claves y privilegios de BD) y ya estaban identificados en 0.1.3.
+No se declara producción hasta cerrarlos y completar revisión externa.

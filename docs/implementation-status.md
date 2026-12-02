@@ -104,3 +104,35 @@ Ver `.factory/TASKS.md` para IDs, motivos y comandos de verificación.
 - **CI remoto:** el workflow se validó y todos sus comandos se ejecutaron
   localmente; la primera ejecución en GitHub Actions debe comprobarse tras el
   push.
+
+---
+
+## 5. Actualización 1.0 — motores de inteligencia y gobierno (2026-12-02)
+
+Esta ola **no reescribe** 0.1.3. Añade siete capacidades verificadas y seis
+espacios de trabajo frontend, sin cambiar el sistema de registro ni el modelo de
+ejecución privilegiada.
+
+| Capacidad | Estado | Evidencia |
+| :--- | :--- | :--- |
+| Grafo temporal (entidades, revisiones, alias, relaciones versionadas, contradicciones, proyección) | **VERIFIED** | `backend/tests/integration/test_graph.py` |
+| Razonamiento por evidencia (claims, citas, grounding, revisión independiente) | **VERIFIED** | `test_reasoning.py` |
+| Runtime durable de agentes (leases, checkpoints, budgets, retry, DLQ) | **VERIFIED** | `test_agent_runtime.py` |
+| Laboratorio de detección (datasets, backtests P/R/F1/FPR/FNR, versiones, aprobación, promoción) | **VERIFIED** | `test_detection_lab.py` |
+| Compliance intelligence (NIS2 24/72h/mes, RoPA, DPIA, caducidad de evidencias) | **VERIFIED** | `test_compliance_intel.py` |
+| Forense (legal hold, manifiestos firmados, drift/tamper) | **VERIFIED** | `test_forensic_governance.py` |
+| Trust center (anclaje externo de checkpoints, build info, integridad) | **VERIFIED** | `test_trust.py` |
+
+### Sigue sin estar implementado o verificado
+
+Cloud CSPM real, adaptadores de protocolos OT activos, firma de bundles edge,
+evaluación/drift de modelos, RAG híbrido, laboratorio científico de IA, firma de
+artefactos de release, particiones de eventos, runtime Docker/K8s, benchmark
+100k y revisión independiente externa. Estos elementos aparecen como `ROADMAP`,
+`PASSIVE_ONLY` o `NOT RUN`; no se presentan como capacidades operativas.
+
+### Nuevas rutas UI
+
+`/knowledge-graph`, `/reasoning`, `/agent-runtime`, `/detection-lab`,
+`/compliance-intel`, `/trust`. Todas consumen APIs reales y cubren estados de
+carga, vacío y error.

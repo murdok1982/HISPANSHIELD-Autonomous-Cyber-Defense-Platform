@@ -8,7 +8,7 @@
 
 *Plataforma europea de ciberdefensa autónoma gobernada por políticas, para administraciones públicas, empresas privadas e infraestructuras críticas.*
 
-[![Release](https://img.shields.io/badge/release-0.1.3-38BDF8?style=for-the-badge)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-0.1.3%20%2B%201.0%20engines-38BDF8?style=for-the-badge)](CHANGELOG.md)
 [![Backend](https://img.shields.io/badge/backend-Python%203.12%20·%20FastAPI-3776AB?style=for-the-badge&logo=python&logoColor=white)](backend/)
 [![Frontend](https://img.shields.io/badge/frontend-React%2019%20·%20TypeScript-3178C6?style=for-the-badge&logo=react&logoColor=white)](frontend/)
 [![Data](https://img.shields.io/badge/data-PostgreSQL%2018-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](backend/migrations/)
@@ -19,6 +19,42 @@
 [Manual de uso e integración](docs/manual-uso-integracion.md) · [Arquitectura](docs/architecture-c4.md) · [Especificaciones](specs/) · [Seguridad](SECURITY.md) · [Estado](docs/implementation-status.md)
 
 </div>
+
+---
+
+## Ola HISPANSHIELD 1.0 — inteligencia verificable
+
+Esta ola evoluciona 0.1.3 sin reescribirla. Añade seis motores y una capa de
+confianza, todos con tests ejecutados:
+
+- **Grafo temporal de conocimiento** (`/api/v1/graph`): entidades, revisiones,
+  alias, relaciones versionadas con validez, contradicciones deterministas,
+  travesía acotada, `as_of`, rutas de ataque y proyección idempotente del
+  inventario. PostgreSQL, sin Neo4j.
+- **Razonamiento por evidencia** (`/api/v1/reasoning`): claims
+  hecho/observado/inferencia/hipótesis/desconocido/contradicción, citas
+  validadas, grounding y revisión independiente (autor ≠ revisor).
+- **Runtime durable de agentes** (`/api/v1/agent-runtime`): ejecuciones
+  read-only con leases, checkpoints, presupuestos, reintentos, DLQ,
+  cancelación y reanudación. No puede ejecutar acciones defensivas.
+- **Laboratorio de detección** (`/api/v1/siem/lab`): datasets etiquetados,
+  backtests con TP/FP/FN/TN y P/R/F1/FPR/FNR, versiones de regla, aprobación
+  ligada al hash del backtest y promoción explícita.
+- **Compliance intelligence**: NIS2 24/72 h/1 mes, RoPA, DPIA con doble revisor,
+  caducidad y gaps de evidencia.
+- **Forense y confianza**: legal hold, manifiestos firmados con detección de
+  tamper/drift, anclaje externo de checkpoints de auditoría, trust summary y
+  build info.
+
+Seis nuevas pantallas operativas consumen estas APIs: `/knowledge-graph`,
+`/reasoning`, `/agent-runtime`, `/detection-lab`, `/compliance-intel`, `/trust`.
+Todas implementan estados de carga, vacío y error, y **no usan datos ficticios**.
+
+**Sigue sin estar implementado o verificado:** CSPM cloud real, protocolos OT
+activos, firma de artefactos/bundles, evaluación/drift de modelos, RAG híbrido,
+laboratorio científico de IA, particiones 100k, runtime Docker/K8s y revisión
+externa independiente. Ver `.factory/RELEASE_READINESS.md` y
+`.factory/IMPLEMENTATION_INVENTORY.md`.
 
 ---
 
@@ -37,9 +73,9 @@
 | ![Gestión de incidentes](docs/assets/ui-incidents.png)<br><sub>Gestión de incidentes · cola operativa, SLA y trazabilidad</sub> | ![Seguridad IoT/OT](docs/assets/ui-iot-ot.png)<br><sub>Seguridad IoT/OT · postura IEC 62443 y monitorización pasiva</sub> |
 | ![Cumplimiento normativo](docs/assets/ui-compliance.png)<br><sub>Cumplimiento normativo · catálogo de marcos y autoevaluación técnica</sub> | |
 
-> **Estado honesto:** release candidata `0.1.3`, veredicto **PILOT READY**.
-> El producto es funcional y se entrega con **669 tests backend**, **92 tests del
-> gateway**, **36 tests frontend**, `tsc`/`vite build`/`vitest` verdes,
+> **Estado honesto:** release candidata `0.1.3` + ola de motores 1.0, veredicto
+> **PILOT READY** (no PRODUCTION READY). El producto es funcional y se entrega
+> con **710 tests backend**, **92 tests del gateway**, **36 tests frontend**, `tsc`/`vite build`/`vitest` verdes,
 > **Playwright 10/10** sobre las 24 pantallas y gates E2E de **responsive**
 > (375/768/1440) y **axe-core** (0 violaciones de contraste/críticas), ejecutados
 > contra una base PostgreSQL sembrada desde cero. Incluye outbox
