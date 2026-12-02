@@ -19,6 +19,12 @@ const SiemPage = lazy(() => import("./pages/Siem").then((module) => ({ default: 
 const SoarPage = lazy(() => import("./pages/Soar").then((module) => ({ default: module.SoarPage })));
 const PlaybookDesignerPage = lazy(() => import("./pages/PlaybookDesigner").then((module) => ({ default: module.PlaybookDesignerPage })));
 const AgentsPage = lazy(() => import("./pages/Agents").then((module) => ({ default: module.AgentsPage })));
+const AgentRuntimePage = lazy(() => import("./pages/AgentRuntime").then((module) => ({ default: module.AgentRuntimePage })));
+const ReasoningPage = lazy(() => import("./pages/Reasoning").then((module) => ({ default: module.ReasoningPage })));
+const KnowledgeGraphPage = lazy(() => import("./pages/KnowledgeGraph").then((module) => ({ default: module.KnowledgeGraphPage })));
+const DetectionLabPage = lazy(() => import("./pages/DetectionLab").then((module) => ({ default: module.DetectionLabPage })));
+const ComplianceIntelPage = lazy(() => import("./pages/ComplianceIntel").then((module) => ({ default: module.ComplianceIntelPage })));
+const TrustCenterPage = lazy(() => import("./pages/TrustCenter").then((module) => ({ default: module.TrustCenterPage })));
 const IotOtPage = lazy(() => import("./pages/IotOt").then((module) => ({ default: module.IotOtPage })));
 const NetworkPage = lazy(() => import("./pages/Network").then((module) => ({ default: module.NetworkPage })));
 const CloudPage = lazy(() => import("./pages/Cloud").then((module) => ({ default: module.CloudPage })));
@@ -105,7 +111,9 @@ export function App() {
           <Route path="incidents/:incidentId" element={<IncidentDetailPage />} />
           <Route path="threat-intel" element={<ThreatIntelPage />} />
           <Route path="siem" element={<SiemPage />} />
+          <Route path="detection-lab" element={<DetectionLabPage />} />
           <Route path="assets" element={<AssetsPage />} />
+          <Route path="knowledge-graph" element={<KnowledgeGraphPage />} />
           <Route path="assets/:assetId" element={<AssetDetailPage />} />
           <Route path="attack-surface" element={<AttackSurfacePage />} />
           <Route path="vulnerabilities" element={<VulnerabilitiesPage />} />
@@ -113,12 +121,16 @@ export function App() {
           <Route path="playbook-designer" element={<PlaybookDesignerPage />} />
           <Route path="playbook-designer/:playbookId" element={<PlaybookDesignerPage />} />
           <Route path="agents" element={<AgentsPage />} />
+          <Route path="agent-runtime" element={<AgentRuntimePage />} />
+          <Route path="reasoning" element={<ReasoningPage />} />
           <Route path="iot-ot" element={<IotOtPage />} />
           <Route path="network" element={<NetworkPage />} />
           <Route path="cloud" element={<CloudPage />} />
           <Route path="identity" element={<IdentityPage />} />
           <Route path="forensics" element={<ForensicsPage />} />
           <Route path="compliance" element={<CompliancePage />} />
+          <Route path="compliance-intel" element={<ComplianceIntelPage />} />
+          <Route path="trust" element={<TrustCenterPage />} />
           <Route path="integrations" element={<IntegrationsPage />} />
           <Route path="models" element={<ModelsPage />} />
           <Route path="audit" element={<AuditPage />} />
