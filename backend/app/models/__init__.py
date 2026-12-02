@@ -65,6 +65,7 @@ from app.models.knowledge import (
     KnowledgeRelationship,
 )
 from app.models.operations import IdempotencyRecord, OutboxEvent
+from app.models.reasoning import ClaimEvidenceLink, ReasoningClaim, ReasoningEvidence
 from app.models.ti import ThreatActor, ThreatIndicator, TIFeed
 
 __all__ = [
@@ -85,6 +86,7 @@ __all__ = [
     "AuditRecord",
     "BreakGlassGrant",
     "CVECatalog",
+    "ClaimEvidenceLink",
     "ComplianceAssessment",
     "ComplianceControl",
     "ComplianceControlStatus",
@@ -124,6 +126,8 @@ __all__ = [
     "PlaybookStep",
     "Policy",
     "RateLimitBucket",
+    "ReasoningClaim",
+    "ReasoningEvidence",
     "Remediation",
     "Report",
     "SecurityEvent",

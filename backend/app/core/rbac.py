@@ -43,6 +43,7 @@ READ_ONLY = {
     "mcp:read",
     "defence:read",
     "graph:read",
+    "reasoning:read",
 }
 
 _ORG_ADMIN_MODULES = (
@@ -72,6 +73,7 @@ _ORG_ADMIN_MODULES = (
     "notification",
     "settings",
     "graph",
+    "reasoning",
 )
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
@@ -104,6 +106,8 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "edge:write",
         "mcp:write",
         "graph:write",
+        "reasoning:write",
+        "reasoning:review",
     },
     "soc_analyst": {
         *READ_ONLY,
@@ -118,6 +122,8 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "report:generate",
         "approval:read",
         "notification:read",
+        "graph:write",
+        "reasoning:write",
     },
     "incident_responder": {
         *READ_ONLY,
@@ -133,6 +139,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "event:ingest",
         "report:read",
         "notification:read",
+        "reasoning:write",
     },
     "threat_analyst": {
         *READ_ONLY,
@@ -224,6 +231,9 @@ ALL_PERMISSIONS: list[dict[str, str]] = [
     {"key": "notification:read", "description": "Read notifications"},
     {"key": "graph:read", "description": "Read the temporal cyber knowledge graph"},
     {"key": "graph:write", "description": "Add entities and evidence-backed relationships to the graph"},
+    {"key": "reasoning:read", "description": "Read claims, evidence and grounding quality"},
+    {"key": "reasoning:write", "description": "Record claims, evidence and citations"},
+    {"key": "reasoning:review", "description": "Independently accept or reject claims"},
 ]
 
 
