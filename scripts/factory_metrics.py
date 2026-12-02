@@ -246,7 +246,7 @@ def collect() -> Metrics:
     return Metrics(
         generated_at=datetime.now(UTC).isoformat(),
         git_head=_git("rev-parse", "--short", "HEAD") or "unknown",
-        git_dirty=bool(_git("status", "--porcelain")),
+        git_dirty=bool(_git("status", "--porcelain", "--untracked-files=no")),
         backend_tests_collected=backend_tests,
         backend_test_files=len(test_files),
         backend_test_functions=test_functions,
