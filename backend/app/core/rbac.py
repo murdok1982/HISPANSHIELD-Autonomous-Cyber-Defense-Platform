@@ -44,6 +44,7 @@ READ_ONLY = {
     "defence:read",
     "graph:read",
     "reasoning:read",
+    "agent_runtime:read",
 }
 
 _ORG_ADMIN_MODULES = (
@@ -74,6 +75,7 @@ _ORG_ADMIN_MODULES = (
     "settings",
     "graph",
     "reasoning",
+    "agent_runtime",
 )
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
@@ -108,6 +110,8 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "graph:write",
         "reasoning:write",
         "reasoning:review",
+        "agent_runtime:write",
+        "agent_runtime:run",
     },
     "soc_analyst": {
         *READ_ONLY,
@@ -124,6 +128,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "notification:read",
         "graph:write",
         "reasoning:write",
+        "agent_runtime:run",
     },
     "incident_responder": {
         *READ_ONLY,
@@ -140,6 +145,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "report:read",
         "notification:read",
         "reasoning:write",
+        "agent_runtime:run",
     },
     "threat_analyst": {
         *READ_ONLY,
@@ -150,6 +156,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
         "report:generate",
         "notification:read",
         "graph:write",
+        "agent_runtime:run",
     },
     "vulnerability_manager": {
         *READ_ONLY,
@@ -234,6 +241,10 @@ ALL_PERMISSIONS: list[dict[str, str]] = [
     {"key": "reasoning:read", "description": "Read claims, evidence and grounding quality"},
     {"key": "reasoning:write", "description": "Record claims, evidence and citations"},
     {"key": "reasoning:review", "description": "Independently accept or reject claims"},
+    {"key": "agent_runtime:read", "description": "Read durable agent executions and steps"},
+    {"key": "agent_runtime:write", "description": "Create, resume and cancel agent executions"},
+    {"key": "agent_runtime:run", "description": "Run bounded read-only investigation steps"},
+    {"key": "agent_runtime:admin", "description": "Reconcile dead letters and recover leases"},
 ]
 
 

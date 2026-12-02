@@ -1,5 +1,6 @@
 """Import every model module so Alembic and the ORM registry see the full schema."""
 
+from app.models.agent_runtime import AgentExecution, AgentExecutionEvent, AgentExecutionStep
 from app.models.ai import (
     Agent,
     AgentMessage,
@@ -70,6 +71,9 @@ from app.models.ti import ThreatActor, ThreatIndicator, TIFeed
 
 __all__ = [
     "AIInvocation",
+    "AgentExecution",
+    "AgentExecutionEvent",
+    "AgentExecutionStep",
     "AIModel",
     "AIProvider",
     "Agent",
