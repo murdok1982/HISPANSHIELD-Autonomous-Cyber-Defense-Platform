@@ -75,6 +75,7 @@ from app.models.knowledge import (
 from app.models.operations import IdempotencyRecord, OutboxEvent
 from app.models.reasoning import ClaimEvidenceLink, ReasoningClaim, ReasoningEvidence
 from app.models.ti import ThreatActor, ThreatIndicator, TIFeed
+from app.models.trust import AuditCheckpointAnchor
 
 __all__ = [
     "AIInvocation",
@@ -94,6 +95,7 @@ __all__ = [
     "AssetRelationship",
     "AttackSurfaceFinding",
     "AuditCheckpoint",
+    "AuditCheckpointAnchor",
     "AuditRecord",
     "BreakGlassGrant",
     "CVECatalog",
