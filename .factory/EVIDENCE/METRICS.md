@@ -5,9 +5,9 @@ script and commit the diff.
 
 | Metric | Value |
 | :--- | --- |
-| `generated_at` | 2026-12-02T17:59:25.559870+00:00 |
-| `git_head` | 99b6b49 |
-| `git_dirty` | True |
+| `generated_at` | 2026-12-02T17:59:46.890987+00:00 |
+| `git_head` | 9960359 |
+| `git_dirty` | False |
 | `backend_tests_collected` | 710 |
 | `backend_test_files` | 63 |
 | `backend_test_functions` | 665 |
