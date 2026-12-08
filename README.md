@@ -1,3 +1,11 @@
+<!-- MRDK-README-NOTICE -->
+> **MuRDoK · Aviso comercial** — Licencia detectada: **NOASSERTION**.  
+> Para licencias comerciales, soporte, despliegue privado o autorización: **gustavolobatoclara@gmail.com** · **+34 744 641 369**.  
+> Consulta LICENSE/NOTICE; si no concede uso comercial, se requiere autorización escrita.  
+> Este aviso no sustituye la licencia del repositorio ni los derechos de terceros.
+
+---
+
 <div align="center">
 
 <img src="frontend/public/shield.svg" alt="HISPANSHIELD" width="96" height="96" />
